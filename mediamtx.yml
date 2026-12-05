@@ -3,7 +3,7 @@ hlsAddress: :8888
 hlsAllowOrigin: '*'
 
 
-    const STREAMS = {
-  cam1: "https://hls.karnas.cloud/ch00_0/index.m3u8",
-  cam2: "https://hls.karnas.cloud/ch01_0/index.m3u8"
+const STREAMS = {
+  cam1: "https://hls.karnas.cloud/cam0/index.m3u8",
+  cam2: "https://hls.karnas.cloud/cam1/index.m3u8"
 };
