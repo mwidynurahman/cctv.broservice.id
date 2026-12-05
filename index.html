@@ -24,6 +24,9 @@
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid #1e293b;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
     }
     header h1 {
       font-size: 18px;
@@ -103,7 +106,6 @@
   </header>
 
   <main class="camera-list">
-    <!-- Kamera 1 (ch00_0) -->
     <div class="card">
       <div class="card-header">
         <span>Kamera 1 (Channel 00)</span>
@@ -117,7 +119,6 @@
       </div>
     </div>
 
-    <!-- Kamera 2 (ch01_0) -->
     <div class="card">
       <div class="card-header">
         <span>Kamera 2 (Channel 01)</span>
@@ -133,10 +134,9 @@
   </main>
 
   <script>
-    // Ganti URL di bawah ini dengan link HTTPS HLS (.m3u8) dari server restreamer Anda
     const STREAMS = {
-      cam1: "https://stream-cctv.broservice.id/cam1/index.m3u8", // Dari rtsp://.../live/ch00_0
-      cam2: "https://stream-cctv.broservice.id/cam2/index.m3u8"  // Dari rtsp://.../live/ch01_0
+      cam1: "https://hls.karnas.cloud/cam1/index.m3u8",
+      cam2: "https://hls.karnas.cloud/cam2/index.m3u8"
     };
 
     function initPlayer(videoId, statusId, streamUrl) {
@@ -162,7 +162,6 @@
           }
         });
       } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        // Dukungan native Safari iOS
         video.src = streamUrl;
         video.addEventListener("loadedmetadata", () => {
           status.textContent = "Online";
@@ -175,7 +174,7 @@
     function goFullscreen(videoId) {
       const el = document.getElementById(videoId);
       if (el.requestFullscreen) el.requestFullscreen();
-      else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen(); // Untuk iPhone Safari
+      else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
     }
 
     initPlayer("video-cam1", "status-cam1", STREAMS.cam1);
