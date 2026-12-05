@@ -1,0 +1,11 @@
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigin: '*'
+
+paths:
+  cam1:
+    source: rtsp://admin:admin123@203.175.103.89:1720/live/ch00_0
+    sourceOnDemand: yes
+  cam2:
+    source: rtsp://admin:admin123@203.175.103.89:1720/live/ch01_0
+    sourceOnDemand: yes
